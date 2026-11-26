@@ -20,7 +20,7 @@ services:
     environment:
       MODEL_PATH: /models/vad/deberta-vad-seed42
     volumes:
-      - ./NLP/models/vad:/models/vad:ro
+      - ./NLP/models/:/models/vad:ro
 
   frontend:
     build:
@@ -43,7 +43,7 @@ services:
       CORS_ORIGIN: "http://localhost:8080"
       CACHE_MAX_AGE: "31536000"
     volumes:
-      - ./music_server/music:/usr/share/nginx/html/music:ro
+      - ./music:/usr/share/nginx/html/music:ro
     restart: unless-stopped
 
 volumes:

@@ -14,7 +14,7 @@ MIN_DURATION = 60
 EMOTIONS = {
     "joy":     {"happy", "uplifting", "upbeat", "positive", "hopeful", "inspiring", "fun", "party", "epic", "action", "adventure"},
     "sadness": {"sad", "melancholic", "emotional", "ballad"},
-    "tense":   {"dark", "horror", "dramatic", "soundscape", "powerful", "heavy", "aggressive"},
+    "tense":   {"dark", "horror", "dramatic", "soundscape", "powerful", "heavy"},
     "calm":    {"calm", "relaxing", "meditative", "soft", "mellow", "slow", "dream"},
     "neutral": {"background", "documentary", "nature", "film", "melodic"},
 }
