@@ -10,7 +10,7 @@ services:
     env_file: ./backend/.env
     environment:
       DATA_DIR: /app/data
-      NLP_URL: nlp:8008
+      NLP_URL: http://nlp:8008
 
   nlp:
     build: ./NLP/
