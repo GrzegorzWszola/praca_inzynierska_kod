@@ -87,7 +87,7 @@ function useMusicEngine({ prediction, manifest, musicBase }: Props) {
     outgoingRef.current?.pause();
     if (fadeRef.current) clearInterval(fadeRef.current);
 
-    const el = new Audio(`${musicBase}/music/${t.category}/${encodeURIComponent(t.filename)}`);
+    const el = new Audio(`${musicBase}/${t.category}/${encodeURIComponent(t.filename)}`);
     el.volume = 0;
     el.play().catch(() => {});
     outgoingRef.current = prev;

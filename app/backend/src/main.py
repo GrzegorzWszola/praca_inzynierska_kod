@@ -34,13 +34,6 @@ load_dotenv()
 origins = os.getenv("CORS_ORIGINS", "http://localhost:8080").split(",")
 
 app = FastAPI(title="Backend", lifespan=lifespan)
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=origins,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 app.include_router(books.router)
 app.include_router(session.router)
 app.include_router(predictions.router)

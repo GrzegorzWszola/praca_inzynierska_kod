@@ -35,9 +35,13 @@ class VADPredictor:
         logger.info("Model '%s' loaded on %s", self.model_name, self.device)
 
     def fit_model_space(self, pred, lex_ref, lo=5, hi=95, shrink=1.0):
+        # Znalezienie środka dla przestrzeni predykcji [środek_V, środek_A, środek_D]
         center = np.median(pred, axis=0)
+        # Rozrzut jaki mają predykcje pomiędzy 5, a 95 percentylem [rozrzut_V, rozrzut_A, rozrzut_D]
         s_pred = np.percentile(pred, hi, axis=0) - np.percentile(pred, lo, axis=0)
+        # Rozrzut obliczony dla wartości z VAD lexycon
         s_lex  = np.percentile(lex_ref, hi, axis=0) - np.percentile(lex_ref, lo, axis=0)
+        # Obliczenie współczynnika skalowania [wsp_V, wsp_A, wsp_D]
         k = (s_pred / s_lex) * shrink
         return center, k
 

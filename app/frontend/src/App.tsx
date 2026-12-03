@@ -7,8 +7,8 @@ import type { Book, BookContent, ManifestEntry, Prediction } from './types/Book'
 import { api } from './api';
 import MusicPlayer from './components/music_player';
 
-const MUSIC_BASE = import.meta.env.VITE_MUSIC_ORIGIN ?? "/music";
-const MANIFEST = import.meta.env.VITE_MANIFEST;
+const MUSIC_BASE = "/music";
+const MANIFEST = "/music/manifest.jsonl";
 
 function App() {
   const [books, setBooks] = useState<Book[]>([])
