@@ -53,7 +53,7 @@ class VADPredictor:
         r = np.linalg.norm((pred - center) * w, axis=1)
         return np.percentile(r, pct)
 
-    def predict_vad(self, texts: list[str], batch_size: int = 32, max_length: int = 256):
+    def predict_vad(self, texts: list[str], batch_size: int = 8, max_length: int = 256):
         results = []
         for i in range(0, len(texts), batch_size):
             batch = texts[i:i + batch_size]
